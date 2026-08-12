@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Bug Tracker Dashboard</title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside
+        class="sidebar"
+        id="sidebar"
+    >
+
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-icon">
+                🐞
+            </div>
+
+            <div>
+
+                <h2>
+                    Bug Tracker
+                </h2>
+
+                <p>
+                    Admin Panel
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Navigation -->
+
+        <nav class="sidebar-nav">
+
+
+            <a
+                href="#dashboardSection"
+                class="nav-link active"
+            >
+
+                <span>
+                    📊
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+
+            <a
+                href="#reportSection"
+                class="nav-link"
+            >
+
+                <span>
+                    🐛
+                </span>
+
+                Report Bug
+
+            </a>
+
+
+
+            <a
+                href="#bugListSection"
+                class="nav-link"
+            >
+
+                <span>
+                    📋
+                </span>
+
+                Bug List
+
+            </a>
+
+
+        </nav>
+
+
+
+        <!-- Logged User -->
+
+        <div class="sidebar-user">
+
+            <div class="user-avatar">
+                👤
+            </div>
+
+
+            <div>
+
+                <small>
+                    Logged in as
+                </small>
+
+                <strong
+                    id="loggedInUsername"
+                >
+                    Admin
+                </strong>
+
+            </div>
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =================================
+             TOP BAR
+        ================================== -->
+
+        <div class="topbar">
+
+
+            <div class="topbar-left">
+
+
+                <button
+                    type="button"
+                    id="sidebarToggle"
+                    class="sidebar-toggle"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <h2>
+                        Dashboard
+                    </h2>
+
+                    <p>
+                        Welcome back,
+                        <strong id="topUsername">
+                            Admin
+                        </strong>
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="header-buttons">
+
+
+                <button
+                    type="button"
+                    id="themeToggle"
+                    class="theme-toggle"
+                >
+                    🌙 Dark Mode
+                </button>
+
+
+                <button
+                    type="button"
+                    id="logoutBtn"
+                    class="logout-btn"
+                >
+                    Logout
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================
+             PAGE CONTENT
+        ================================== -->
+
+        <div class="page-content">
+
+
+
+            <!-- =============================
+                 DASHBOARD
+            ============================== -->
+
+            <section
+                id="dashboardSection"
+                class="page-section"
+            >
+
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h1>
+                            Dashboard Overview
+                        </h1>
+
+                        <p>
+                            Monitor your software bugs
+                            and development progress.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <section class="dashboard">
+
+
+                    <div class="card">
+
+                        <div class="card-icon">
+                            🐞
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Total Bugs
+                            </h3>
+
+                            <p id="totalBugs">
+                                0
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="card">
+
+                        <div class="card-icon">
+                            🔴
+                                                   </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="card">
+
+                        <div class="card-icon">
+                            🔴
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Open
+                            </h3>
+
+                            <p id="openBugs">
+                                0
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="card">
+
+                        <div class="card-icon">
+                            🟡
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                In Progress
+                            </h3>
+
+                            <p id="progressBugs">
+                                0
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="card">
+
+                        <div class="card-icon">
+                            ✅
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Resolved
+                            </h3>
+
+                            <p id="resolvedBugs">
+                                0
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                </section>
+
+
+            </section>
+
+
+
+            <!-- =============================
+                 REPORT BUG
+            ============================== -->
+
+            <section
+                id="reportSection"
+                class="page-section"
+            >
+
+
+                <section class="bug-form">
+
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <h2>
+                                Report New Bug
+                            </h2>
+
+                            <p>
+                                Enter the bug details below.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <form id="bugForm">
+
+
+                        <label>
+                            Bug Title
+                        </label>
+
+                        <input
+                            type="text"
+                            id="bugTitle"
+                            placeholder="Example: Login button not working"
+                            required
+                        >
+
+
+
+                        <label>
+                            Description
+                        </label>
+
+                        <textarea
+                            id="bugDescription"
+                            placeholder="Describe the problem..."
+                            required
+                        ></textarea>
+
+
+
+                        <label>
+                            Assigned Developer
+                        </label>
+
+                        <input
+                            type="text"
+                            id="bugAssignee"
+                            placeholder="Example: Sandil"
+                        >
+
+
+
+                        <label>
+                            Category
+                        </label>
+
+                        <select id="bugCategory">
+
+                            <option value="Frontend">
+                                Frontend
+                            </option>
+
+                            <option value="Backend">
+                                Backend
+                            </option>
+
+                            <option value="Database">
+                                Database
+                            </option>
+
+                            <option value="UI/UX">
+                                UI/UX
+                            </option>
+
+                            <option value="Security">
+                                Security
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+
+
+                        <label>
+                            Priority
+                        </label>
+
+                        <select id="bugPriority">
+
+                            <option value="Low">
+                                Low
+                            </option>
+
+                            <option value="Medium">
+                                Medium
+                            </option>
+
+                            <option value="High">
+                                High
+                            </option>
+
+                        </select>
+
+
+
+                        <button
+                            type="submit"
+                            id="submitBtn"
+                        >
+                            + Add Bug
+                        </button>
+
+
+                    </form>
+
+
+                </section>
+
+
+            </section>
+
+
+
+            <!-- =============================
+                 BUG LIST
+            ============================== -->
+
+            <section
+                id="bugListSection"
+                class="page-section"
+            >
+
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2>
+                            Bug Management
+                        </h2>
+
+                        <p>
+                            Search, filter and manage reported bugs.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Filters -->
+
+                <section class="controls">
+
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="🔍 Search bugs..."
+                    >
+
+
+
+                    <select id="statusFilter">
+
+                        <option value="All">
+                            All Status
+                        </option>
+
+                        <option value="Open">
+                            Open
+                        </option>
+
+                        <option value="In Progress">
+                            In Progress
+                        </option>
+
+                        <option value="Resolved">
+                            Resolved
+                        </option>
+
+                    </select>
+
+
+
+                    <select id="categoryFilter">
+
+                        <option value="All">
+                            All Categories
+                        </option>
+
+                        <option value="Frontend">
+                            Frontend
+                        </option>
+
+                        <option value="Backend">
+                            Backend
+                        </option>
+
+                        <option value="Database">
+                            Database
+                        </option>
+
+                        <option value="UI/UX">
+                            UI/UX
+                        </option>
+
+                        <option value="Security">
+                            Security
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+
+
+                    <select id="priorityFilter">
+
+                        <option value="All">
+                            All Priorities
+                        </option>
+
+                        <option value="Low">
+                            Low
+                        </option>
+
+                        <option value="Medium">
+                            Medium
+                        </option>
+
+                        <option value="High">
+                            High
+                        </option>
+
+                    </select>
+
+
+                </section>
+
+
+
+                <section class="bugs-section">
+
+                    <div id="bugList"></div>
+
+                </section>
+
+
+            </section>
+
+
+        </div>
+
+
+
+        <footer>
+
+            <p>
+                Bug Tracking System © 2026
+            </p>
+
+        </footer>
+
+
+    </main>
+
+
+
+    <script src="js/app.js"></script>
+
+
+</body>
+
+</html>
